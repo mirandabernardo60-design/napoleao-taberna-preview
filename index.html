@@ -405,6 +405,11 @@ input,select,textarea{color:var(--ink);font-weight:500}
 }
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* espaço no fim para o texto do rodapé sair da zona do desfoque */
+footer{padding-bottom:calc(200px + 1.5rem)}
+@media (max-width:680px){footer{padding-bottom:calc(160px + 1.5rem)}}
+@media (max-width:899px){body{padding-bottom:0}}
 </style>
 </head>
 <body>
