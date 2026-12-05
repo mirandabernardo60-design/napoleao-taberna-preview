@@ -407,8 +407,8 @@ input,select,textarea{color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* espaço no fim para o texto do rodapé sair da zona do desfoque */
-footer{padding-bottom:calc(200px + 1.5rem)}
-@media (max-width:680px){footer{padding-bottom:calc(160px + 1.5rem)}}
+.progressive-blur{transition:opacity .5s ease}
+.progressive-blur.bottom-blur.off{opacity:0}
 @media (max-width:899px){body{padding-bottom:0}}
 </style>
 </head>
@@ -845,5 +845,9 @@ document.querySelectorAll('.cats button').forEach(b=>b.addEventListener('click',
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>go(0));
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const el=st.firstElementChild;if(!el)return;el.remove();const n=build(R[i]);n.classList.add('in')},200)});
 })();
+</script>
+<script>
+(()=>{const bb=document.querySelector('.progressive-blur.bottom-blur'),ft=document.querySelector('footer');
+if(bb&&ft)new IntersectionObserver(([e])=>bb.classList.toggle('off',e.isIntersecting),{threshold:0}).observe(ft)})();
 </script>
 </body></html>
